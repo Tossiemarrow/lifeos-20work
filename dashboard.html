@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your LIFEOS personal dashboard.">
+  <title>Overview — LIFEOS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="app-page">
+  <section class="profile-screen" id="profile-screen" hidden>
+    <div class="profile-panel">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>LIFEOS</span></a>
+      <div class="eyebrow">YOUR PERSONAL SPACE</div>
+      <h1>Who's using LIFEOS?</h1>
+      <p class="profile-intro">Choose your profile or create a new one. Everyone gets a separate workspace on this browser.</p>
+      <div class="profile-list" id="profile-list"></div>
+      <div class="profile-divider"><span>OR CREATE A PROFILE</span></div>
+      <form id="create-profile-form" class="profile-create-form profile-create-extended">
+        <input id="new-profile-name" type="text" maxlength="32" placeholder="Enter your name" aria-label="New profile name" required>
+        <label class="profile-field-label">Choose an avatar
+          <select id="new-profile-avatar" aria-label="Choose avatar"><option>🙂</option><option>😎</option><option>🚀</option><option>🌸</option><option>🦊</option><option>🐼</option><option>🎨</option><option>⚡</option><option>🌙</option><option>🐱</option></select>
+        </label>
+        <label class="profile-field-label">Profile colour
+          <select id="new-profile-color" aria-label="Profile colour"><option value="#9168ed">Violet</option><option value="#3288e8">Ocean blue</option><option value="#e16ca8">Rose</option><option value="#1ca889">Mint</option><option value="#d18b38">Amber</option></select>
+        </label>
+        <label class="profile-field-label">Profile picture (optional)<input id="new-profile-photo" type="file" accept="image/*"></label>
+        <button class="button button-primary" type="submit">Create profile <span>→</span></button>
+      </form>
+      <p class="profile-error" id="profile-error" role="alert"></p>
+      <p class="profile-note">Profiles are stored only in this browser and are not password-protected.</p>
+    </div>
+  </section>
+  <div class="app-layout" id="app-layout" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="index.html"><span class="brand-mark">L</span><span>LIFEOS</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        <a class="side-link active" href="#overview" data-view="overview"><span>⌂</span> Overview</a>
+        <a class="side-link" href="#tasks" data-view="tasks"><span>☷</span> My tasks <b class="nav-count" id="nav-task-count">0</b></a>
+        <a class="side-link" href="#habits" data-view="habits"><span>✳</span> Habits</a>
+        <a class="side-link" href="#calendar" data-view="calendar"><span>▦</span> Calendar</a>
+        <a class="side-link" href="#notes" data-view="notes"><span>▤</span> Notes</a>
+        <a class="side-link" href="#money" data-view="money"><span>＄</span> Money manager</a>
+        <a class="side-link" href="#journal" data-view="journal"><span>☾</span> Mood & journal</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-tip"><span class="tip-spark">✦</span><strong>A gentle reminder</strong><p>Progress is built one small step at a time.</p></div><a class="side-link" href="index.html"><span>↖</span> Back to home</a></div>
+      <div class="sidebar-user"><div class="user-avatar profile-initial">?</div><div><strong class="profile-name">Guest</strong><small>Personal workspace</small></div><button class="profile-switch" id="edit-profile" type="button" title="Profile settings">⚙</button><button class="profile-switch" id="switch-profile" type="button" title="Switch profile">⇄</button></div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-title">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="top-date"></span><button class="icon-button" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button><button class="user-avatar small-avatar profile-initial" id="profile-change-top" type="button" title="Switch profile">?</button></div>
+      </header>
+
+      <section class="dashboard-content" id="overview-view">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1><span id="welcome-greeting">Good morning</span>, <span id="welcome-name">there</span> <span class="wave">✦</span></h1><p class="muted" id="welcome-message">A fresh day is a fresh opportunity. Let's make it count.</p></div><div class="date-card"><span id="day-name">MONDAY</span><strong id="day-number">16</strong><span id="month-name">NOVEMBER 2026</span></div></div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon violet">✓</span></div><div class="stat-value"><strong id="completed-count">0</strong><span id="task-total">/ 0 total</span></div><div class="progress-track"><span id="task-progress" style="width:0%"></span></div><small>Keep your momentum going</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active habits</span><span class="stat-icon blue">✳</span></div><div class="stat-value"><strong id="habit-count">0</strong><span>to nurture daily</span></div><div class="habit-dots" id="habit-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Consistency over perfection</small></article>
+          <article class="stat-card focus-card"><div class="stat-top"><span>Daily focus</span><span class="stat-icon pink">◷</span></div><div class="stat-value"><strong id="focus-percent">0%</strong><span>of tasks complete</span></div><div class="focus-caption"><span class="focus-dot"></span><span id="focus-message">Your day is just getting started</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Today's tasks</h2></div><button class="button button-small button-ghost" id="add-task-open">+ Add task</button></div>
+            <form class="quick-add" id="task-form"><input id="task-input" type="text" maxlength="90" placeholder="What needs to get done?" aria-label="New task" required><select id="task-priority" aria-label="Task priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><button class="button button-primary button-small" type="submit">Add</button></form>
+            <div class="task-list" id="task-list"></div>
+            <div class="empty-state" id="task-empty" hidden><span>✦</span><strong>Nothing on your list yet</strong><p>Add a task above and make today yours.</p></div>
+          </section>
+
+          <section class="panel habits-panel">
+            <div class="panel-heading"><div><div class="eyebrow">SMALL DAILY WINS</div><h2>Your habits</h2></div><span class="subtle-count" id="habit-completion">0 / 0</span></div>
+            <div class="habit-list" id="habit-list"></div>
+            <div class="habit-footnote">Check in when you've completed a habit today.</div>
+          </section>
+        </div>
+
+        <section class="quote-panel"><div class="quote-mark">“</div><div><p>It is not enough to be busy; so are the ants. The question is: What are we busy about?</p><span>— HENRY DAVID THOREAU</span></div><div class="quote-spark">✧</div></section>
+        <footer class="dashboard-footer">LIFEOS <span>·</span> Make space for what matters.</footer>
+      </section>
+
+      <section class="dashboard-content alternate-view" id="tasks-view" hidden>
+        <div class="eyebrow">YOUR ACTION LIST</div><h1>My tasks</h1><p class="muted">Everything you want to move forward, in one place.</p>
+        <div class="panel standalone-panel"><div class="panel-heading"><h2>All tasks</h2></div><form class="quick-add" id="all-task-form"><input id="all-task-input" type="text" maxlength="90" placeholder="Add a new task..." aria-label="New task" required><select id="all-task-priority" aria-label="Task priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><button class="button button-primary button-small" type="submit">Add task</button></form><div class="task-list" id="all-task-list"></div></div>
+      </section>
+
+      <section class="dashboard-content alternate-view" id="habits-view" hidden>
+        <div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Habits</h1><p class="muted">Small actions, repeated with care, create lasting change.</p>
+        <div class="panel standalone-panel"><div class="panel-heading"><h2>Daily check-in</h2><span class="subtle-count" id="habits-page-count">0 completed</span></div><div class="habit-list" id="habits-page-list"></div></div>
+      </section>
+      <section class="dashboard-content alternate-view" id="calendar-view" hidden>
+        <div class="eyebrow">PLAN YOUR TIME</div><h1>Smart calendar</h1><p class="muted">Keep appointments and important dates in one place.</p>
+        <div class="module-grid">
+          <section class="panel"><div class="panel-heading"><h2>Add an event</h2></div>
+            <form id="event-form" class="module-form"><input id="event-title" maxlength="90" placeholder="Event title" required><input id="event-date" type="date" required><input id="event-time" type="time"><input id="event-location" maxlength="90" placeholder="Location (optional)"><textarea id="event-details" rows="3" placeholder="Details (optional)"></textarea><button class="button button-primary" type="submit">Save event</button></form>
+          </section>
+          <section class="panel"><div class="panel-heading"><h2>Upcoming events</h2></div><div id="event-list" class="record-list"></div><p class="empty-hint" id="event-empty">No events yet. Add your first event.</p></section>
+        </div>
+      </section>
+
+      <section class="dashboard-content alternate-view" id="notes-view" hidden>
+        <div class="eyebrow">THOUGHTS, IDEAS & PLANS</div><h1>Personal notes</h1><p class="muted">Capture ideas before they disappear.</p>
+        <section class="panel standalone-panel"><form id="note-form" class="module-form"><input id="note-title" maxlength="90" placeholder="Note title" required><textarea id="note-body" rows="5" placeholder="Write your note..." required></textarea><button class="button button-primary" type="submit">Save note</button></form><div id="notes-list" class="notes-grid"></div><p class="empty-hint" id="notes-empty">Your notes will appear here.</p></section>
+      </section>
+
+      <section class="dashboard-content alternate-view" id="money-view" hidden>
+        <div class="eyebrow">KNOW WHERE IT GOES</div><h1>Money manager</h1><p class="muted">Track your income and expenses in your personal workspace.</p>
+        <div class="money-stats"><article class="stat-card"><span>Income</span><strong id="money-income">$0.00</strong></article><article class="stat-card"><span>Expenses</span><strong id="money-expenses">$0.00</strong></article><article class="stat-card"><span>Balance</span><strong id="money-balance">$0.00</strong></article></div>
+        <div class="module-grid"><section class="panel"><div class="panel-heading"><h2>Add transaction</h2></div><form id="money-form" class="module-form"><input id="money-description" maxlength="90" placeholder="Description" required><input id="money-amount" type="number" min="0.01" step="0.01" placeholder="Amount" required><select id="money-type"><option value="expense">Expense</option><option value="income">Income</option></select><select id="money-category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Salary</option><option>Other</option></select><input id="money-date" type="date" required><button class="button button-primary" type="submit">Add transaction</button></form><p class="small-note">Amounts are stored in the currency you choose to use; this starter version displays USD.</p></section><section class="panel"><div class="panel-heading"><h2>Recent transactions</h2></div><div id="money-list" class="record-list"></div><p class="empty-hint" id="money-empty">No transactions yet.</p></section></div>
+      </section>
+
+      <section class="dashboard-content alternate-view" id="journal-view" hidden>
+        <div class="eyebrow">CHECK IN WITH YOURSELF</div><h1>Mood & journal</h1><p class="muted">A small daily reflection can help you notice patterns and celebrate progress.</p>
+        <div class="module-grid"><section class="panel"><div class="panel-heading"><h2>Today's check-in</h2></div><form id="journal-form" class="module-form"><label class="field-caption" for="journal-mood">How are you feeling?</label><select id="journal-mood"><option value="😊 Happy">😊 Happy</option><option value="😌 Calm">😌 Calm</option><option value="😐 Okay">😐 Okay</option><option value="😟 Stressed">😟 Stressed</option><option value="😢 Sad">😢 Sad</option><option value="😴 Tired">😴 Tired</option><option value="🤩 Excited">🤩 Excited</option></select><textarea id="journal-entry" rows="7" maxlength="2000" placeholder="What's on your mind today?" required></textarea><button class="button button-primary" type="submit">Save reflection</button></form></section><section class="panel"><div class="panel-heading"><h2>Your reflections</h2></div><div id="journal-list" class="record-list"></div><p class="empty-hint" id="journal-empty">Your saved reflections will appear here.</p></section></div>
+      </section>
+    </main>
+  </div>
+  <section class="profile-modal" id="profile-modal" hidden aria-labelledby="profile-modal-title">
+    <form class="profile-modal-card" id="profile-settings-form">
+      <button class="modal-close" id="close-profile-modal" type="button" aria-label="Close">×</button>
+      <div class="eyebrow">MAKE IT YOURS</div><h2 id="profile-modal-title">Profile settings</h2>
+      <label class="profile-field-label">Your name<input id="edit-profile-name" type="text" maxlength="32" required></label>
+      <label class="profile-field-label">Avatar<select id="edit-profile-avatar"><option>🙂</option><option>😎</option><option>🚀</option><option>🌸</option><option>🦊</option><option>🐼</option><option>🎨</option><option>⚡</option><option>🌙</option><option>🐱</option></select></label>
+      <label class="profile-field-label">Appearance<select id="edit-profile-theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label class="profile-field-label">Accent colour<select id="edit-profile-color"><option value="#9168ed">Violet</option><option value="#3288e8">Ocean blue</option><option value="#e16ca8">Rose</option><option value="#1ca889">Mint</option><option value="#d18b38">Amber</option></select></label>
+      <label class="profile-field-label">Change profile picture<input id="edit-profile-photo" type="file" accept="image/*"></label>
+      <button class="button button-primary" type="submit">Save profile settings</button>
+      <button class="text-button" id="remove-profile-photo" type="button">Remove profile picture</button>
+      <button class="button button-danger" id="delete-current-profile" type="button">Delete this profile</button>
+      <p class="profile-error" id="settings-error" role="alert"></p>
+    </form>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
